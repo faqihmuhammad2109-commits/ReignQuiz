@@ -3,27 +3,30 @@ package com.reignquiz.app
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
-import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.material3.Text
-import androidx.compose.ui.Alignment
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
+import androidx.activity.enableEdgeToEdge
+import androidx.activity.viewModels
+import androidx.compose.runtime.getValue
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.reignquiz.app.ui.navigation.ReignQuizAppRoot
+import com.reignquiz.app.ui.screens.settings.ThemeViewModel
+import com.reignquiz.app.ui.theme.ReignQuizTheme
 import dagger.hilt.android.AndroidEntryPoint
 
 @AndroidEntryPoint
 class MainActivity : ComponentActivity() {
+
+    private val themeViewModel: ThemeViewModel by viewModels()
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        enableEdgeToEdge()
         setContent {
-            Box(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .background(Color(0xFF0B1026)),
-                contentAlignment = Alignment.Center
-            ) {
-                Text(text = "REIGNQUIZ\nLEARN • PRACTICE • MASTER", color = Color(0xFFF2F4FF))
+            val mode by themeViewModel.mode.collectAsStateWithLifecycle()
+            ReignQuizTheme(mode = mode) {
+                ReignQuizAppRoot(
+                    themeMode = mode,
+                    onThemeModeChange = themeViewModel::setMode
+                )
             }
         }
     }
