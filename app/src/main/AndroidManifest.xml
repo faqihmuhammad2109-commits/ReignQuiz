@@ -7,7 +7,7 @@
         android:name=".ReignQuizApp"
         android:allowBackup="false"
         android:label="REIGNQUIZ"
-        android:theme="@android:style/Theme.Material.NoActionBar">
+        android:theme="@style/Theme.ReignQuiz">
         <activity
             android:name=".MainActivity"
             android:exported="true">
